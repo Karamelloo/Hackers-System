@@ -1,0 +1,21 @@
+{
+  "name": "cafe-notebook",
+  "version": "1.0.0",
+  "description": "Local cafe notebook web application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cafe",
+    "notebook",
+    "local"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5"
+  }
+}

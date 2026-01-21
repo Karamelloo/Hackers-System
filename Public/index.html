@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hackers Gaming Center</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ============================================ -->
+    <!-- HEADER SECTION -->
+    <!-- ============================================ -->
+    <header>
+      <h1>Hackers Gaming Center</h1>
+      <div id="date-display">
+        <div id="current-date">Loading...</div>
+        <div id="current-day">Loading...</div>
+      </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- NAVIGATION BUTTONS -->
+    <!-- ============================================ -->
+    <div class="navigation">
+      <button id="today-btn" class="nav-btn">📅 Today</button>
+      <div class="calendar-wrapper">
+        <div class="calendar-content">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="calendar-icon-svg"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <div id="calendar-date-display">Date</div>
+        </div>
+        <input type="date" id="calendar-picker" class="calendar-input-hidden" />
+      </div>
+      <button id="settled-btn" class="nav-btn settled-btn">
+        💰 View Settled Payments <span id="settled-count" class="badge"></span>
+      </button>
+      <button id="unpaid-btn" class="nav-btn unpaid-btn">
+        ⚠️ View Unpaid Payments <span id="unpaid-count" class="badge"></span>
+      </button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT AREA -->
+    <!-- ============================================ -->
+    <main>
+      <!-- Add Customer / Search Section -->
+      <div class="add-customer-section">
+        <input
+          type="text"
+          id="customer-name-input"
+          placeholder="🔍 Enter customer name or search..."
+        />
+        <button id="add-customer-btn" class="primary-btn">
+          ➕ Add Customer
+        </button>
+      </div>
+
+      <!-- Search Results Counter -->
+      <div id="search-info" class="search-info" style="display: none;"></div>
+
+      <!-- View Mode Indicator -->
+      <div id="view-mode-indicator" class="view-mode-indicator">
+        <span id="view-mode-text">Active Customers</span>
+      </div>
+
+      <!-- Settled Payments Search (only visible in settled view) -->
+      <div id="settled-search-section" class="settled-search-section" style="display: none;">
+        <input
+          type="text"
+          id="settled-search-input"
+          placeholder="🔍 Search settled customer name..."
+          class="settled-search-input"
+        />
+        <div id="settled-search-info" class="search-info" style="display: none;"></div>
+        
+        <!-- Sort/Filter Button (only visible in settled view) -->
+        <div id="settled-sort-section" class="settled-sort-section">
+          <button id="settled-sort-btn" class="sort-btn">
+            🔽 Sort
+          </button>
+          <div id="settled-sort-menu" class="sort-menu">
+            <div class="sort-option" data-sort="name-asc">📝 Name (A → Z)</div>
+            <div class="sort-option" data-sort="name-desc">📝 Name (Z → A)</div>
+            <div class="sort-option" data-sort="time-desc">🕐 Time (Newest → Oldest)</div>
+            <div class="sort-option" data-sort="time-asc">🕐 Time (Oldest → Newest)</div>
+            <div class="sort-option" data-sort="amount-desc">💰 Amount (Highest → Lowest)</div>
+            <div class="sort-option" data-sort="amount-asc">💰 Amount (Lowest → Highest)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unpaid Payments Search (only visible in unpaid view) -->
+      <div id="unpaid-search-section" class="settled-search-section" style="display: none;">
+        <input
+          type="text"
+          id="unpaid-search-input"
+          placeholder="🔍 Search unpaid customer name..."
+          class="settled-search-input"
+        />
+        <div id="unpaid-search-info" class="search-info" style="display: none;"></div>
+        
+        <!-- Sort/Filter Button (only visible in unpaid view) -->
+        <div id="unpaid-sort-section" class="settled-sort-section">
+          <button id="unpaid-sort-btn" class="sort-btn">
+            🔽 Sort
+          </button>
+          <div id="unpaid-sort-menu" class="sort-menu">
+            <div class="sort-option unpaid-sort-option" data-sort="name-asc">📝 Name (A → Z)</div>
+            <div class="sort-option unpaid-sort-option" data-sort="name-desc">📝 Name (Z → A)</div>
+            <div class="sort-option unpaid-sort-option" data-sort="time-desc">🕐 Time (Newest → Oldest)</div>
+            <div class="sort-option unpaid-sort-option" data-sort="time-asc">🕐 Time (Oldest → Newest)</div>
+            <div class="sort-option unpaid-sort-option" data-sort="amount-desc">💰 Amount (Highest → Lowest)</div>
+            <div class="sort-option unpaid-sort-option" data-sort="amount-asc">💰 Amount (Lowest → Highest)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers List -->
+      <div id="customers-container">
+        <div class="empty-state" id="empty-state">
+          <p>📝 No customers yet today.</p>
+          <p>Add your first customer above!</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- PAYMENT MODAL (Popup) -->
+    <!-- ============================================ -->
+    <div id="payment-modal" class="modal">
+      <div class="modal-content">
+        <h2>💳 Select Payment Method</h2>
+        <div class="payment-methods">
+          <button class="payment-btn" data-method="cash">💵 Cash</button>
+          <button class="payment-btn" data-method="visa">💳 Visa</button>
+          <button class="payment-btn" data-method="bank_transfer">
+            🏦 Bank Transfer
+          </button>
+        </div>
+        <button id="cancel-payment-btn" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-modal" class="modal">
+      <div class="modal-content delete-modal-content">
+        <div class="delete-modal-icon">🗑️</div>
+        <h2>Delete Customer Order?</h2>
+        <p class="delete-modal-customer-name" id="delete-customer-name"></p>
+        <div class="delete-modal-details">
+          <p><strong>This will remove:</strong></p>
+          <ul id="delete-details-list"></ul>
+        </div>
+        <p class="delete-modal-warning">⚠️ This action cannot be undone.</p>
+        <div class="delete-modal-actions">
+          <button class="delete-confirm-btn" id="delete-confirm-btn">Delete Order</button>
+          <button class="delete-cancel-btn" id="delete-cancel-btn">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- HISTORY MODAL (Popup for viewing past days) -->
+    <!-- ============================================ -->
+    <div id="history-modal" class="modal">
+      <div class="modal-content">
+        <h2>📚 Previous Days</h2>
+        <div id="history-list">
+          <p>Loading...</p>
+        </div>
+        <button id="close-history-btn" class="cancel-btn">Close</button>
+      </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ADD AMOUNT MODAL (Popup for adding amounts) -->
+    <!-- ============================================ -->
+    <div id="amount-modal" class="modal">
+      <div class="modal-content">
+        <h2>💰 Add Amount</h2>
+        <p id="amount-customer-name"></p>
+        <input
+          type="number"
+          id="amount-input"
+          placeholder="Enter amount..."
+          step="0.01"
+          min="0"
+        />
+        <button id="confirm-amount-btn" class="primary-btn">Add Amount</button>
+        <button id="cancel-amount-btn" class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Load JavaScript -->
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
